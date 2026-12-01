@@ -3,231 +3,303 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jyair’s Snack and Treats — POS Login</title>
+  <meta name="theme-color" content="#fff8f0">
+  <title>Jyair’s Snack and Treats — POS</title>
   <style>
     :root {
       color-scheme: light;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #fff8f0;
       color: #38281f;
+      --orange: #e8792e;
+      --muted: #806f63;
+      --line: #f1dfcf;
     }
-
     * { box-sizing: border-box; }
-
     body {
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
       padding: 24px;
-      background:
-        radial-gradient(circle at 15% 15%, #ffe1b8 0, transparent 30%),
-        radial-gradient(circle at 85% 85%, #f9d8c8 0, transparent 28%),
-        #fff8f0;
+      background: radial-gradient(circle at 15% 15%, #ffe1b8 0, transparent 30%),
+                  radial-gradient(circle at 85% 85%, #f9d8c8 0, transparent 28%), #fff8f0;
     }
-
-    .card {
-      width: min(100%, 430px);
-      padding: clamp(24px, 6vw, 40px);
-      border: 1px solid #f1dfcf;
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 18px 55px #68412618;
-      text-align: center;
-    }
-
-    .logo {
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 16px;
-      display: grid;
-      place-items: center;
-      border-radius: 20px;
-      background: #fff0d9;
-      font-size: 34px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.5rem, 5vw, 1.9rem);
-      line-height: 1.2;
-    }
-
-    .subtitle {
-      margin: 9px 0 26px;
-      color: #806f63;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      text-align: left;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    input {
-      width: 100%;
-      height: 56px;
-      padding: 0 16px;
-      border: 1px solid #e6d8cc;
-      border-radius: 12px;
-      font: inherit;
-      font-size: 1.2rem;
-      text-align: center;
-      letter-spacing: 0.12em;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #e8893c;
-      box-shadow: 0 0 0 3px #e8893c28;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    button {
-      min-height: 54px;
-      border: 0;
-      border-radius: 12px;
-      font: inherit;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .key {
-      background: #fff4e8;
-      color: #38281f;
-    }
-
-    .key:hover { background: #ffe8d0; }
-
-    .login {
-      width: 100%;
-      min-height: 56px;
-      background: #e8792e;
-      color: white;
-    }
-
-    .login:hover { background: #cf6420; }
-
-    .message {
-      min-height: 24px;
-      margin: 12px 0 0;
-      color: #b3261e;
-      font-size: 0.92rem;
-    }
-
-    .welcome-name {
-      margin: 18px 0 4px;
-      color: #e8792e;
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
-
-    .logout {
-      margin-top: 20px;
-      padding: 0 24px;
-      background: #fff0e4;
-      color: #6b3b20;
-    }
-
+    button, input, select { font: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
     [hidden] { display: none !important; }
+    .login-wrap { min-height: calc(100vh - 48px); display: grid; place-items: center; }
+    .login-card, .panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: 0 18px 55px #68412618;
+    }
+    .login-card { width: min(100%, 430px); padding: clamp(24px, 6vw, 40px); text-align: center; }
+    .logo { width: 66px; height: 66px; margin: 0 auto 16px; display: grid; place-items: center;
+      border-radius: 20px; background: #fff0d9; font-size: 34px; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.2; }
+    .subtitle { margin: 9px 0 26px; color: var(--muted); }
+    label { display: block; margin-bottom: 8px; text-align: left; font-size: .9rem; font-weight: 700; }
+    input, select { min-height: 48px; width: 100%; padding: 10px 12px; border: 1px solid #e6d8cc; border-radius: 10px; background: white; color: inherit; }
+    input:focus, select:focus { outline: 3px solid #e8893c38; border-color: #e8893c; }
+    #staffId { height: 56px; text-align: center; font-size: 1.2rem; letter-spacing: .12em; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .key, .secondary { border: 0; border-radius: 12px; background: #fff4e8; color: #38281f; min-height: 52px; font-weight: 700; }
+    .key:hover, .secondary:hover { background: #ffe8d0; }
+    .primary { border: 0; border-radius: 12px; min-height: 50px; padding: 0 18px; background: var(--orange); color: #fff; font-weight: 750; }
+    .primary:hover { background: #cf6420; }
+    .login-button { width: 100%; min-height: 56px; }
+    .message { min-height: 24px; margin: 12px 0 0; color: #b3261e; font-size: .92rem; }
+    .app { max-width: 1050px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 4px 0 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand .logo { width: 48px; height: 48px; margin: 0; border-radius: 15px; font-size: 26px; flex: 0 0 auto; }
+    .brand h1 { font-size: clamp(1.15rem, 4vw, 1.55rem); }
+    .user-chip { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .user-chip small { display: block; color: var(--muted); }
+    .logout { border: 0; border-radius: 9px; padding: 10px 14px; background: #fff0e4; color: #6b3b20; font-weight: 700; }
+    .panel { padding: clamp(18px, 4vw, 30px); }
+    .panel h2 { margin: 0 0 6px; }
+    .intro { margin: 0 0 22px; color: var(--muted); }
+    .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: white; color: #563a2b; font-weight: 700; }
+    .tab[aria-selected="true"] { border-color: var(--orange); background: #fff0e4; color: #9c4c1b; }
+    .section-title { margin: 0 0 16px; font-size: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1.5fr 1fr auto; align-items: end; gap: 12px; }
+    .field label { margin-bottom: 6px; }
+    .form-row .primary { min-height: 48px; }
+    .table-wrap { overflow-x: auto; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { padding: 13px 10px; text-align: left; border-bottom: 1px solid #f1e8df; }
+    th { color: var(--muted); font-size: .85rem; }
+    .role-badge, .status { display: inline-block; padding: 5px 9px; border-radius: 20px; background: #fff0e4; color: #8d4a20; font-size: .82rem; font-weight: 700; }
+    .status.off { background: #f5eeee; color: #795b5b; }
+    .product-list { display: grid; gap: 12px; }
+    .product-row { display: grid; grid-template-columns: 1.5fr 1fr auto auto; align-items: end; gap: 12px; padding: 14px; border: 1px solid #f1e8df; border-radius: 14px; }
+    .product-row strong { align-self: center; }
+    .switch-label { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 650; white-space: nowrap; }
+    .switch-label input { width: 20px; min-height: 20px; height: 20px; accent-color: var(--orange); }
+    .save-row { margin-top: 16px; display: flex; justify-content: flex-end; }
+    .notice { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff7e8; color: #72532d; font-size: .9rem; }
+    .cashier-home { text-align: center; padding: 30px 12px; }
+    .cashier-home .logo { margin-bottom: 12px; }
+    @media (max-width: 650px) {
+      body { padding: 14px; }
+      .login-wrap { min-height: calc(100vh - 28px); }
+      .topbar { align-items: flex-start; }
+      .user-chip { padding: 7px; gap: 7px; }
+      .user-chip small { display: none; }
+      .logout { padding: 9px; }
+      .form-row { grid-template-columns: 1fr 1fr; }
+      .form-row .field:nth-child(2) { grid-column: span 1; }
+      .product-row { grid-template-columns: 1fr 1fr; align-items: center; }
+      .product-row strong { grid-column: span 2; }
+      .switch-label { white-space: normal; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="logo" aria-hidden="true">🍩</div>
-    <h1>Jyair’s Snack and Treats</h1>
-    <p class="subtitle">Point of Sale · Staff Login</p>
-
-    <section id="loginScreen">
+  <main class="login-wrap" id="loginScreen">
+    <section class="login-card" aria-labelledby="pageTitle">
+      <div class="logo" aria-hidden="true">🍩</div>
+      <h1 id="pageTitle">Jyair’s Snack and Treats</h1>
+      <p class="subtitle">Point of Sale · Staff Login</p>
       <label for="staffId">Enter your staff ID</label>
-      <input id="staffId" type="password" inputmode="numeric"
-             autocomplete="off" aria-label="Staff ID">
-
+      <input id="staffId" type="password" inputmode="numeric" autocomplete="off" aria-label="Staff ID">
       <div class="keypad" aria-label="Number keypad">
-        <button class="key" data-key="1">1</button>
-        <button class="key" data-key="2">2</button>
-        <button class="key" data-key="3">3</button>
-        <button class="key" data-key="4">4</button>
-        <button class="key" data-key="5">5</button>
-        <button class="key" data-key="6">6</button>
-        <button class="key" data-key="7">7</button>
-        <button class="key" data-key="8">8</button>
-        <button class="key" data-key="9">9</button>
-        <button class="key" data-action="clear">Clear</button>
-        <button class="key" data-key="0">0</button>
-        <button class="key" data-action="backspace" aria-label="Delete last digit">⌫</button>
+        <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+        <button class="key" data-action="clear">Clear</button><button class="key" data-key="0">0</button><button class="key" data-action="backspace" aria-label="Delete last digit">⌫</button>
       </div>
-
-      <button class="login" id="loginButton">Log In</button>
+      <button class="primary login-button" id="loginButton">Log In</button>
       <p class="message" id="message" role="status" aria-live="polite"></p>
     </section>
+  </main>
 
-    <section id="welcomeScreen" hidden>
-      <p class="subtitle">You are logged in as</p>
-      <p class="welcome-name" id="cashierName">Admin</p>
-      <p>Admin</p>
-      <button class="logout" id="logoutButton">Log Out</button>
+  <main class="app" id="appScreen" hidden>
+    <header class="topbar">
+      <div class="brand"><div class="logo" aria-hidden="true">🍩</div><h1>Jyair’s Snack and Treats</h1></div>
+      <div class="user-chip"><div><strong id="signedInName">Admin</strong><small id="signedInRole">Administrator</small></div><button class="logout" id="logoutButton">Log Out</button></div>
+    </header>
+
+    <section class="panel" id="adminScreen" hidden>
+      <h2>Admin Dashboard</h2>
+      <p class="intro">Manage staff accounts and products for your store.</p>
+      <nav class="nav-tabs" aria-label="Admin sections">
+        <button class="tab" data-view="accounts" aria-selected="true">Staff Accounts</button>
+        <button class="tab" data-view="products" aria-selected="false">Products</button>
+      </nav>
+
+      <section id="accountsView">
+        <h3 class="section-title">Create a manager or cashier account</h3>
+        <form id="accountForm" class="form-row">
+          <div class="field"><label for="newStaffId">Staff ID</label><input id="newStaffId" inputmode="numeric" required autocomplete="off"></div>
+          <div class="field"><label for="newStaffName">Name</label><input id="newStaffName" required autocomplete="name"></div>
+          <div class="field"><label for="newStaffRole">Role</label><select id="newStaffRole"><option value="Cashier">Cashier</option><option value="Manager">Manager</option></select></div>
+          <button class="primary" type="submit">Add Account</button>
+        </form>
+        <p class="notice">The default administrator account is ID 1. Staff ID is the login credential, as requested.</p>
+        <div class="table-wrap"><table><thead><tr><th>Staff ID</th><th>Name</th><th>Role</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+      </section>
+
+      <section id="productsView" hidden>
+        <h3 class="section-title">Products and availability</h3>
+        <form id="productsForm">
+          <div class="product-list" id="productRows"></div>
+          <div class="save-row"><button class="primary" type="submit">Save Products</button></div>
+        </form>
+        <p class="notice">Mini Donuts start as unavailable. Product changes are saved in this browser.</p>
+      </section>
+    </section>
+
+    <section class="panel cashier-home" id="staffScreen" hidden>
+      <div class="logo" aria-hidden="true">🍩</div>
+      <h2 id="staffWelcome">Welcome</h2>
+      <p class="intro" id="staffMessage"></p>
+      <p class="notice" id="staffNotice"></p>
     </section>
   </main>
 
   <script>
-    const staffId = document.getElementById("staffId");
-    const message = document.getElementById("message");
+    const DEFAULT_ACCOUNTS = [{ id: "1", name: "Admin", role: "Admin" }];
+    const DEFAULT_PRODUCTS = [
+      { name: "Fruit Soda", price: 0, available: true },
+      { name: "Graham Balls", price: 0, available: true },
+      { name: "Mini Donuts", price: 0, available: false }
+    ];
+    const loadList = (key, fallback) => {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : fallback;
+      } catch { return fallback; }
+    };
+    let accounts = loadList("jyairs-pos-accounts", DEFAULT_ACCOUNTS);
+    let products = loadList("jyairs-pos-products", DEFAULT_PRODUCTS);
+    let activeUser = null;
+
     const loginScreen = document.getElementById("loginScreen");
-    const welcomeScreen = document.getElementById("welcomeScreen");
+    const appScreen = document.getElementById("appScreen");
+    const staffIdInput = document.getElementById("staffId");
+    const message = document.getElementById("message");
+    const adminScreen = document.getElementById("adminScreen");
+    const staffScreen = document.getElementById("staffScreen");
 
-    document.querySelectorAll("[data-key]").forEach((button) => {
-      button.addEventListener("click", () => {
-        staffId.value += button.dataset.key;
-        message.textContent = "";
-        staffId.focus();
-      });
-    });
-
-    document.querySelector('[data-action="clear"]').addEventListener("click", () => {
-      staffId.value = "";
+    document.querySelectorAll("[data-key]").forEach((button) => button.addEventListener("click", () => {
+      staffIdInput.value += button.dataset.key;
       message.textContent = "";
-      staffId.focus();
-    });
-
-    document.querySelector('[data-action="backspace"]').addEventListener("click", () => {
-      staffId.value = staffId.value.slice(0, -1);
-      message.textContent = "";
-      staffId.focus();
-    });
+      staffIdInput.focus();
+    }));
+    document.querySelector('[data-action="clear"]').addEventListener("click", () => { staffIdInput.value = ""; message.textContent = ""; staffIdInput.focus(); });
+    document.querySelector('[data-action="backspace"]').addEventListener("click", () => { staffIdInput.value = staffIdInput.value.slice(0, -1); message.textContent = ""; staffIdInput.focus(); });
 
     function logIn() {
-      if (staffId.value === "1") {
-        loginScreen.hidden = true;
-        welcomeScreen.hidden = false;
-      } else {
+      const user = accounts.find((account) => String(account.id) === staffIdInput.value.trim());
+      if (!user) {
         message.textContent = "That staff ID isn’t recognized. Please try again.";
-        staffId.value = "";
-        staffId.focus();
+        staffIdInput.value = "";
+        staffIdInput.focus();
+        return;
+      }
+      activeUser = user;
+      loginScreen.hidden = true;
+      appScreen.hidden = false;
+      document.getElementById("signedInName").textContent = user.name;
+      document.getElementById("signedInRole").textContent = user.role === "Admin" ? "Administrator" : user.role;
+      if (user.role === "Admin") {
+        // Admin-only view: staff accounts and product controls are not rendered for other roles.
+        adminScreen.hidden = false;
+        staffScreen.hidden = true;
+        renderAccounts();
+        renderProducts();
+      } else {
+        adminScreen.hidden = true;
+        staffScreen.hidden = false;
+        document.getElementById("staffWelcome").textContent = `Welcome, ${user.name}`;
+        document.getElementById("staffMessage").textContent = `You are signed in as ${user.role}.`;
+        document.getElementById("staffNotice").textContent = user.role === "Manager"
+          ? "Manager tools will be added next. Admin settings are not available to this account."
+          : "The cashier sales screen will be added next. Admin settings are not available to this account.";
       }
     }
-
     document.getElementById("loginButton").addEventListener("click", logIn);
-    staffId.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") logIn();
-    });
+    staffIdInput.addEventListener("keydown", (event) => { if (event.key === "Enter") logIn(); });
 
     document.getElementById("logoutButton").addEventListener("click", () => {
-      welcomeScreen.hidden = true;
+      activeUser = null;
+      appScreen.hidden = true;
       loginScreen.hidden = false;
-      staffId.value = "";
+      staffIdInput.value = "";
       message.textContent = "";
-      staffId.focus();
+      staffIdInput.focus();
+    });
+
+    document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => {
+      if (!activeUser || activeUser.role !== "Admin") return;
+      const showAccounts = button.dataset.view === "accounts";
+      document.getElementById("accountsView").hidden = !showAccounts;
+      document.getElementById("productsView").hidden = showAccounts;
+      document.querySelectorAll("[data-view]").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
+    }));
+
+    function renderAccounts() {
+      const rows = document.getElementById("accountRows");
+      rows.replaceChildren();
+      accounts.forEach((account) => {
+        const row = document.createElement("tr");
+        [account.id, account.name].forEach((value) => { const cell = document.createElement("td"); cell.textContent = value; row.append(cell); });
+        const roleCell = document.createElement("td");
+        const badge = document.createElement("span"); badge.className = "role-badge"; badge.textContent = account.role;
+        roleCell.append(badge); row.append(roleCell); rows.append(row);
+      });
+    }
+
+    document.getElementById("accountForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!activeUser || activeUser.role !== "Admin") return;
+      const id = document.getElementById("newStaffId").value.trim();
+      const name = document.getElementById("newStaffName").value.trim();
+      const role = document.getElementById("newStaffRole").value;
+      if (accounts.some((account) => String(account.id) === id)) {
+        document.getElementById("newStaffId").setCustomValidity("That staff ID is already in use.");
+        document.getElementById("newStaffId").reportValidity();
+        document.getElementById("newStaffId").setCustomValidity("");
+        return;
+      }
+      accounts.push({ id, name, role });
+      localStorage.setItem("jyairs-pos-accounts", JSON.stringify(accounts));
+      event.target.reset();
+      renderAccounts();
+    });
+
+    function renderProducts() {
+      const container = document.getElementById("productRows");
+      container.replaceChildren();
+      products.forEach((product, index) => {
+        const row = document.createElement("div"); row.className = "product-row";
+        const name = document.createElement("strong"); name.textContent = product.name;
+        const priceWrap = document.createElement("div"); priceWrap.className = "field";
+        const label = document.createElement("label"); label.htmlFor = `price-${index}`; label.textContent = "Price";
+        const price = document.createElement("input"); price.id = `price-${index}`; price.type = "number"; price.min = "0"; price.step = "0.01"; price.value = product.price; price.dataset.productPrice = index; price.setAttribute("aria-label", `${product.name} price`);
+        priceWrap.append(label, price);
+        const availableLabel = document.createElement("label"); availableLabel.className = "switch-label";
+        const available = document.createElement("input"); available.type = "checkbox"; available.checked = Boolean(product.available); available.dataset.productAvailable = index;
+        const status = document.createElement("span"); status.textContent = "Available";
+        available.addEventListener("change", () => { status.textContent = available.checked ? "Available" : "Unavailable"; });
+        availableLabel.append(available, status);
+        const badge = document.createElement("span"); badge.className = `status${product.available ? "" : " off"}`; badge.textContent = product.available ? "On menu" : "Unavailable";
+        row.append(name, priceWrap, availableLabel, badge); container.append(row);
+      });
+    }
+
+    document.getElementById("productsForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!activeUser || activeUser.role !== "Admin") return;
+      products = products.map((product, index) => ({
+        ...product,
+        price: Number(document.querySelector(`[data-product-price="${index}"]`).value) || 0,
+        available: document.querySelector(`[data-product-available="${index}"]`).checked
+      }));
+      localStorage.setItem("jyairs-pos-products", JSON.stringify(products));
+      renderProducts();
+      window.alert("Products saved on this browser.");
     });
   </script>
 </body>
