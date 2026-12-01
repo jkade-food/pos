@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jyair’s Snack and Treats — POS Login</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff8f0;
+      color: #38281f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, #ffe1b8 0, transparent 30%),
+        radial-gradient(circle at 85% 85%, #f9d8c8 0, transparent 28%),
+        #fff8f0;
+    }
+
+    .card {
+      width: min(100%, 430px);
+      padding: clamp(24px, 6vw, 40px);
+      border: 1px solid #f1dfcf;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 18px 55px #68412618;
+      text-align: center;
+    }
+
+    .logo {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: #fff0d9;
+      font-size: 34px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 9px 0 26px;
+      color: #806f63;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      height: 56px;
+      padding: 0 16px;
+      border: 1px solid #e6d8cc;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 1.2rem;
+      text-align: center;
+      letter-spacing: 0.12em;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #e8893c;
+      box-shadow: 0 0 0 3px #e8893c28;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    button {
+      min-height: 54px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .key {
+      background: #fff4e8;
+      color: #38281f;
+    }
+
+    .key:hover { background: #ffe8d0; }
+
+    .login {
+      width: 100%;
+      min-height: 56px;
+      background: #e8792e;
+      color: white;
+    }
+
+    .login:hover { background: #cf6420; }
+
+    .message {
+      min-height: 24px;
+      margin: 12px 0 0;
+      color: #b3261e;
+      font-size: 0.92rem;
+    }
+
+    .welcome-name {
+      margin: 18px 0 4px;
+      color: #e8792e;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .logout {
+      margin-top: 20px;
+      padding: 0 24px;
+      background: #fff0e4;
+      color: #6b3b20;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">🍩</div>
+    <h1>Jyair’s Snack and Treats</h1>
+    <p class="subtitle">Point of Sale · Staff Login</p>
+
+    <section id="loginScreen">
+      <label for="staffId">Enter your staff ID</label>
+      <input id="staffId" type="password" inputmode="numeric"
+             autocomplete="off" aria-label="Staff ID">
+
+      <div class="keypad" aria-label="Number keypad">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key" data-action="clear">Clear</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-action="backspace" aria-label="Delete last digit">⌫</button>
+      </div>
+
+      <button class="login" id="loginButton">Log In</button>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="welcomeScreen" hidden>
+      <p class="subtitle">You are logged in as</p>
+      <p class="welcome-name" id="cashierName">Admin</p>
+      <p>Admin</p>
+      <button class="logout" id="logoutButton">Log Out</button>
+    </section>
+  </main>
+
+  <script>
+    const staffId = document.getElementById("staffId");
+    const message = document.getElementById("message");
+    const loginScreen = document.getElementById("loginScreen");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+
+    document.querySelectorAll("[data-key]").forEach((button) => {
+      button.addEventListener("click", () => {
+        staffId.value += button.dataset.key;
+        message.textContent = "";
+        staffId.focus();
+      });
+    });
+
+    document.querySelector('[data-action="clear"]').addEventListener("click", () => {
+      staffId.value = "";
+      message.textContent = "";
+      staffId.focus();
+    });
+
+    document.querySelector('[data-action="backspace"]').addEventListener("click", () => {
+      staffId.value = staffId.value.slice(0, -1);
+      message.textContent = "";
+      staffId.focus();
+    });
+
+    function logIn() {
+      if (staffId.value === "1") {
+        loginScreen.hidden = true;
+        welcomeScreen.hidden = false;
+      } else {
+        message.textContent = "That staff ID isn’t recognized. Please try again.";
+        staffId.value = "";
+        staffId.focus();
+      }
+    }
+
+    document.getElementById("loginButton").addEventListener("click", logIn);
+    staffId.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") logIn();
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      welcomeScreen.hidden = true;
+      loginScreen.hidden = false;
+      staffId.value = "";
+      message.textContent = "";
+      staffId.focus();
+    });
+  </script>
+</body>
+</html>
